@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>経営判断トレーニングモック</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="top-bar">
+        <h1>今日の経営判断</h1>
+        <p>1問だけでOK</p>
+      </header>
+
+      <section id="screen-home" class="screen active">
+        <div class="stats-card">
+          <p class="streak">🔥 <span id="streak">7</span>日連続達成中</p>
+          <p class="progress">Lv.<span id="level">12</span> ｜ 経営判断ポイント <span id="points">340</span>pt</p>
+        </div>
+
+        <article class="question-card">
+          <h2>今日の経営判断</h2>
+          <p>「資金繰りが悪化し始めた。最初の一手は？」</p>
+          <button id="start-btn" class="primary-btn">はじめる</button>
+        </article>
+      </section>
+
+      <section id="screen-question" class="screen">
+        <h2>今日の経営判断</h2>
+        <p class="question-text">
+          資金繰りが厳しくなり始めた。<br />
+          最初に確認すべきものは？
+        </p>
+        <div class="choice-list" id="choice-list"></div>
+      </section>
+
+      <section id="screen-feedback" class="screen">
+        <div class="result-card">
+          <h2>あなたの判断：<span id="selected-answer">-</span></h2>
+          <p id="feedback-text">-</p>
+        </div>
+
+        <div class="memo-card">
+          <h3>今日のひとこと（任意）</h3>
+          <p>30秒でOK。あとで振り返れます。</p>
+          <textarea id="memo-input" rows="2" maxlength="80" placeholder="例）まず現金の動きを確認する"></textarea>
+          <div class="quick-buttons" id="quick-buttons"></div>
+          <div class="actions">
+            <button id="save-btn" class="primary-btn">保存</button>
+            <button id="skip-btn" class="secondary-btn">スキップ</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-log" class="screen">
+        <h2>ログ</h2>
+        <p class="sub">過去の判断</p>
+        <ul id="log-list" class="log-list"></ul>
+      </section>
+
+      <section id="screen-log-detail" class="screen">
+        <button id="back-to-log" class="link-btn">← ログへ戻る</button>
+        <article class="detail-card" id="detail-card"></article>
+      </section>
+
+      <section id="screen-badges" class="screen">
+        <h2>称号</h2>
+        <div class="empty-card">継続で称号が増えます。<br />次は「10日継続」！</div>
+      </section>
+
+      <section id="screen-settings" class="screen">
+        <h2>設定</h2>
+        <div class="empty-card">通知・表示テーマなどをここで調整予定です。</div>
+      </section>
+
+      <div id="toast" class="toast"></div>
+
+      <nav class="bottom-nav">
+        <button data-screen="home" class="nav-btn active">ホーム</button>
+        <button data-screen="log" class="nav-btn">ログ</button>
+        <button data-screen="badges" class="nav-btn">称号</button>
+        <button data-screen="settings" class="nav-btn">設定</button>
+      </nav>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
